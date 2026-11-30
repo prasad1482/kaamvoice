@@ -1,0 +1,913 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaamVoice | Your Voice. Your Business.</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #164e3b;
+    --light: #e9f3ed;
+    --background: #f3f6f4;
+    --muted: #64748b;
+    --border: #e2e8e4;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--background);
+    color: #182b23;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 16px;
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.pillar {
+    background: white;
+    padding: 18px 8px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--green);
+}
+
+.pillar small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.voice-area {
+    text-align: center;
+    padding: 15px 0 22px;
+}
+
+.mic {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 8px solid #dcece3;
+    background: var(--green);
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    margin: 18px auto;
+    display: block;
+}
+
+.mic.recording {
+    background: #b91c1c;
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 12px #fee2e2;
+    }
+}
+
+button, .download {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: var(--green);
+    color: white;
+}
+
+.secondary {
+    background: var(--light);
+    color: var(--green);
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ded8;
+    border-radius: 9px;
+    font: inherit;
+    background: #fafcfb;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 13px 0 6px;
+}
+
+.status {
+    background: var(--light);
+    color: var(--green);
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+}
+
+.summary {
+    background: var(--light);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.total {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--green);
+    margin-top: 8px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .pillar small {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">KaamVoice</div>
+        <div class="subtitle">
+            Speak your work. Grow your business.
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="pillars">
+        <div class="pillar">
+            Earn More
+            <small>Win more opportunities</small>
+        </div>
+        <div class="pillar">
+            Lose Less
+            <small>Protect your profits</small>
+        </div>
+        <div class="pillar">
+            Save Time
+            <small>Reduce paperwork</small>
+        </div>
+    </section>
+
+    <div class="layout">
+
+        <section class="card">
+            <h1>Your voice. Your business.</h1>
+
+            <p class="muted">
+                Create professional quotations by speaking
+                in your preferred language.
+            </p>
+
+            <label for="language">Speaking language</label>
+            <select id="language">
+                <option value="en-IN">English</option>
+                <option value="te-IN">తెలుగు — Telugu</option>
+            </select>
+
+            <div class="voice-area">
+                <button
+                    id="mic"
+                    class="mic"
+                    aria-label="Start or stop recording"
+                >🎙</button>
+
+                <strong id="micLabel">Tap to speak</strong>
+            </div>
+
+            <div id="status" class="status" role="status">
+                Ready to create your quotation.
+            </div>
+
+            <label for="transcript">Your transcript</label>
+
+            <textarea
+                id="transcript"
+                placeholder="Describe the customer, work, material cost, labour cost and markup..."
+            ></textarea>
+
+            <button id="extract" class="primary full">
+                Generate / Update Quotation
+            </button>
+
+            <button id="reset" class="secondary full">
+                Start New Quotation
+            </button>
+
+            <p class="muted">
+                Review the transcript before continuing.
+                Speech recognition may mishear amounts.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Quotation workspace</h2>
+
+            <div id="empty">
+                <p class="muted">
+                    Speak your requirements to create
+                    your first quotation.
+                </p>
+            </div>
+
+            <div id="workspace" hidden>
+
+                <label for="customer_name">Customer name</label>
+                <input id="customer_name">
+
+                <label for="service_type">Service type</label>
+                <input id="service_type">
+
+                <label for="description">Scope of work</label>
+                <textarea id="description"></textarea>
+
+                <div class="fields">
+                    <div>
+                        <label for="material_cost">
+                            Materials (INR)
+                        </label>
+                        <input
+                            id="material_cost"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="labour_cost">
+                            Labour (INR)
+                        </label>
+                        <input
+                            id="labour_cost"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+                </div>
+
+                <label for="markup_percentage">
+                    Profit markup (%)
+                </label>
+
+                <input
+                    id="markup_percentage"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                >
+
+                <button id="preview" class="secondary full">
+                    Recalculate Quotation
+                </button>
+
+                <div id="summary" class="summary" hidden>
+                    <div class="summary-row">
+                        <span>Total expenses</span>
+                        <strong id="totalCost"></strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Expected profit</span>
+                        <strong id="profit"></strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="muted">
+                        Final quotation (before taxes)
+                    </div>
+
+                    <div id="finalAmount" class="total"></div>
+                </div>
+
+                <button id="save" class="primary full" disabled>
+                    Confirm & Save Quotation
+                </button>
+
+                <a
+                    id="download"
+                    class="download secondary full"
+                    style="text-align:center"
+                    hidden
+                >Download Quotation PDF</a>
+
+            </div>
+        </section>
+
+    </div>
+
+    <section class="card">
+        <h2>Recent quotations</h2>
+        <div id="history" class="muted">Loading...</div>
+    </section>
+
+</main>
+
+<footer>
+    KaamVoice · Built for Bharat
+    <br>
+    Voice-first business assistance for independent professionals.
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+    "customer_name",
+    "service_type",
+    "description",
+    "material_cost",
+    "labour_cost",
+    "markup_percentage"
+];
+
+const questions = {
+    customer_name: [
+        "What is the customer's name?",
+        "కస్టమర్ పేరు ఏమిటి?"
+    ],
+    service_type: [
+        "What service are you providing?",
+        "మీరు ఏ పని చేస్తున్నారు?"
+    ],
+    material_cost: [
+        "What is the material cost?",
+        "మెటీరియల్ ఖర్చు ఎంత?"
+    ],
+    labour_cost: [
+        "What is the labour cost?",
+        "లేబర్ ఖర్చు ఎంత?"
+    ],
+    markup_percentage: [
+        "What profit markup percentage do you want?",
+        "ఎంత శాతం లాభం కలపాలి?"
+    ]
+};
+
+let currentData = null;
+let recording = false;
+let busy = false;
+let recognition = null;
+let recognitionError = false;
+
+function status(message) {
+    $("status").textContent = message;
+}
+
+function money(value) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR"
+    }).format(Number(value));
+}
+
+function invalidatePreview() {
+    $("summary").hidden = true;
+    $("save").disabled = true;
+    $("download").hidden = true;
+}
+
+function setBusy(value) {
+    busy = value;
+    $("extract").disabled = value || recording;
+    $("preview").disabled = value || recording;
+    $("reset").disabled = value || recording;
+    $("mic").disabled = value;
+    fields.forEach(key => {
+        $(key).disabled = value;
+    });
+    if (value) $("save").disabled = true;
+}
+
+async function api(path, method = "GET", data = null) {
+
+    const options = { method };
+
+    if (data !== null) {
+        options.headers = {
+            "Content-Type": "application/json"
+        };
+
+        options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(path, options);
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            typeof result.detail === "string"
+                ? result.detail
+                : "Please check the quotation details."
+        );
+    }
+
+    return result;
+}
+
+function fillFields(data) {
+    $("empty").hidden = true;
+    $("workspace").hidden = false;
+
+    fields.forEach(key => {
+        $(key).value = data[key] ?? "";
+    });
+
+    invalidatePreview();
+}
+
+function readFields() {
+    const data = {};
+
+    fields.forEach(key => {
+        const value = $(key).value.trim();
+
+        if ([
+            "material_cost",
+            "labour_cost",
+            "markup_percentage"
+        ].includes(key)) {
+            data[key] = value === "" ? null : value;
+        } else {
+            data[key] = value;
+        }
+    });
+
+    return data;
+}
+
+function showSummary(data) {
+    $("totalCost").textContent = money(data.total_cost);
+    $("profit").textContent = money(data.profit_amount);
+    $("finalAmount").textContent = money(data.final_amount);
+    $("summary").hidden = false;
+    $("save").disabled = false;
+}
+
+function speak(message) {
+    if (!window.speechSynthesis) return;
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(message);
+
+    utterance.lang = $("language").value;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+// Speech recognition
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+        recording = true;
+        recognitionError = false;
+
+        $("mic").classList.add("recording");
+        $("micLabel").textContent = "Tap to stop";
+        setBusy(false);
+
+        status("Listening...");
+    };
+
+    recognition.onresult = event => {
+        let transcript = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript + " ";
+        }
+
+        $("transcript").value = transcript.trim();
+    };
+
+    recognition.onerror = event => {
+        recognitionError = true;
+        status("Microphone error: " + event.error);
+    };
+
+    recognition.onend = () => {
+        recording = false;
+
+        $("mic").classList.remove("recording");
+        $("micLabel").textContent = "Tap to speak";
+        setBusy(false);
+
+        if (!recognitionError) {
+            status("Recording completed. Review your transcript.");
+        }
+    };
+}
+
+$("mic").onclick = () => {
+
+    if (!recognition) {
+        status(
+            "Speech recognition is unavailable. " +
+            "Try Google Chrome or enter the transcript manually."
+        );
+        return;
+    }
+
+    if (busy) return;
+
+    if (recording) {
+        recognition.stop();
+        return;
+    }
+
+    try {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
+        recognition.lang = $("language").value;
+        recognition.start();
+    } catch (error) {
+        status(error.message);
+    }
+};
+
+// Calculate quotation
+
+async function calculatePreview() {
+    const data = readFields();
+
+    currentData = data;
+
+    const result = await api(
+        "/api/quotations/preview",
+        "POST",
+        data
+    );
+
+    showSummary(result);
+    status("Review all amounts before confirming.");
+}
+
+// AI extraction and conversational updates
+
+$("extract").onclick = async () => {
+
+    const transcript = $("transcript").value.trim();
+
+    if (!transcript) {
+        status("Please speak or enter your requirement first.");
+        return;
+    }
+
+    invalidatePreview();
+    setBusy(true);
+
+    try {
+        status("Understanding your requirement...");
+
+        const result = await api(
+            "/api/extract",
+            "POST",
+            {
+                transcript,
+                previous_data: currentData
+            }
+        );
+
+        currentData = result.extracted_data;
+
+        fillFields(currentData);
+
+        $("transcript").value = "";
+
+        if (!result.is_complete) {
+
+            const languageIndex =
+                $("language").value === "te-IN" ? 1 : 0;
+
+            const field = result.missing_fields[0];
+
+            const question =
+                questions[field]?.[languageIndex] ||
+                "Please provide: " + field;
+
+            status(question);
+            speak(question);
+
+            return;
+        }
+
+        await calculatePreview();
+
+    } catch (error) {
+        status(error.message);
+    } finally {
+        setBusy(false);
+    }
+};
+
+// Manual corrections
+
+fields.forEach(key => {
+
+    $(key).addEventListener("input", () => {
+
+        currentData = readFields();
+
+        invalidatePreview();
+
+        status("Details updated. Recalculate before saving.");
+    });
+});
+
+$("preview").onclick = async () => {
+
+    invalidatePreview();
+    setBusy(true);
+
+    try {
+        await calculatePreview();
+    } catch (error) {
+        status(error.message);
+    } finally {
+        setBusy(false);
+    }
+};
+
+// Confirm and save
+
+$("save").onclick = async () => {
+
+    if (busy || $("summary").hidden) return;
+
+    setBusy(true);
+
+    try {
+        const result = await api(
+            "/api/quotations",
+            "POST",
+            readFields()
+        );
+
+        showSummary(result);
+
+        $("save").disabled = true;
+
+        $("download").href =
+            `/api/quotations/${result.id}/pdf`;
+
+        $("download").hidden = false;
+
+        status(
+            "Quotation KV-" +
+            String(result.id).padStart(4, "0") +
+            " saved successfully."
+        );
+
+        await loadHistory();
+
+    } catch (error) {
+        status(error.message);
+        $("save").disabled = false;
+    } finally {
+        setBusy(false);
+    }
+};
+
+// Quotation history
+
+async function loadHistory() {
+
+    const container = $("history");
+
+    try {
+        const records = await api("/api/quotations");
+
+        container.replaceChildren();
+
+        if (!records.length) {
+            container.textContent = "No quotations yet.";
+            return;
+        }
+
+        records.forEach(record => {
+
+            const row = document.createElement("div");
+
+            row.className = "history-item";
+
+            const info = document.createElement("div");
+
+            const name = document.createElement("strong");
+
+            name.textContent =
+                record.customer_name + " — " +
+                record.service_type;
+
+            const amount = document.createElement("div");
+
+            amount.textContent = money(record.final_amount);
+
+            info.append(name, amount);
+
+            const link = document.createElement("a");
+
+            link.className = "download secondary";
+            link.textContent = "PDF";
+            link.href =
+                `/api/quotations/${record.id}/pdf`;
+
+            row.append(info, link);
+            container.appendChild(row);
+        });
+
+    } catch (error) {
+        container.textContent = "Unable to load history.";
+    }
+}
+
+// Start new quotation
+
+$("reset").onclick = () => {
+
+    currentData = null;
+
+    $("transcript").value = "";
+
+    fields.forEach(key => {
+        $(key).value = "";
+    });
+
+    $("workspace").hidden = true;
+    $("empty").hidden = false;
+
+    invalidatePreview();
+
+    status("Ready to create a new quotation.");
+};
+
+loadHistory();
+
+</script>
+
+</body>
+</html>
